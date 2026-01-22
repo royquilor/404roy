@@ -31,7 +31,9 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex items-center border border-transparent text-sm rounded-md transition-colors [a]:hover:bg-accent/50 [a]:transition-colors duration-100 flex-wrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+  // Changed rounded-md to rounded-full (8px → 9999px)
+  // Changed flex-wrap to flex-nowrap (wrap → nowrap)
+  "group/item flex items-center border border-transparent text-sm rounded-full transition-colors [a]:hover:bg-accent/50 [a]:transition-colors duration-100 flex-nowrap outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
   {
     variants: {
       variant: {
@@ -77,7 +79,8 @@ const itemMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "size-8 border rounded-sm bg-muted [&_svg:not([class*='size-'])]:size-4",
+        // Changed size-8 to size-16 (32px → 64px) and rounded-sm to rounded-full (6px → 9999px)
+        icon: "size-16 border rounded-full bg-muted [&_svg:not([class*='size-'])]:size-4",
         image:
           "size-10 rounded-sm overflow-hidden [&_img]:size-full [&_img]:object-cover",
       },

@@ -1,7 +1,7 @@
 /**
  * Group definitions for 404roy canvas
  * 
- * Defines the 4 groups with their spatial properties:
+ * Defines the 3 groups with their spatial properties:
  * - Center points (x, y coordinates)
  * - Radius (spread of items)
  * - Rotation ranges (visual personality)
@@ -21,9 +21,8 @@ import type { Group } from "@/types";
  * 
  * Rotation ranges:
  * - UI: almost straight (±1°)
- * - Brand/Posters: more expressive (±6°)
- * - Interior: subtle rotation (±2°)
- * - Fonts: moderate rotation (±4°)
+ * - Random: moderate rotation (±4°)
+ * - Office: subtle rotation (±2°)
  */
 export const GROUPS: Group[] = [
   {
@@ -35,28 +34,20 @@ export const GROUPS: Group[] = [
     density: "medium",
   },
   {
-    id: "brand",
-    name: "Brand / Posters",
+    id: "random",
+    name: "Random",
     center: { x: 0.75, y: 0.3 }, // Top-right area
     radius: 350,
-    rotationRange: { min: -6, max: 6 },
+    rotationRange: { min: -4, max: 4 },
     density: "dense",
   },
   {
-    id: "interior",
-    name: "Interior Design",
-    center: { x: 0.25, y: 0.7 }, // Bottom-left area
+    id: "office",
+    name: "Office",
+    center: { x: 0.5, y: 0.7 }, // Bottom-center area
     radius: 320,
     rotationRange: { min: -2, max: 2 },
     density: "sparse",
-  },
-  {
-    id: "fonts",
-    name: "Fonts / Type",
-    center: { x: 0.75, y: 0.7 }, // Bottom-right area
-    radius: 300,
-    rotationRange: { min: -4, max: 4 },
-    density: "medium",
   },
 ];
 

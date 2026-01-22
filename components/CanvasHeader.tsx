@@ -59,16 +59,27 @@ export function CanvasHeader() {
         className={cn(
           "pointer-events-auto",
           "bg-background/80 backdrop-blur-sm",
-          "max-w-md",
-          "items-start",
-          "gap-8",
-          "p-1"
+          // Changed max-w-md to w-fit (279px → fit-content)
+          "w-fit",
+          // Changed items-start to items-center for vertical center alignment
+          "items-center",
+          // Changed gap-8 to gap-3 (32px → 12px)
+          "gap-3",
+          // Changed p-1 to p-1 pr-6 (padding-right: 4px → 24px)
+          "p-1 pr-6",
+          // Added justify-center (justify-content: normal → center)
+          "justify-center"
         )}
+        style={{
+          // Added vertical-align: bottom (baseline → bottom)
+          // Note: vertical-align doesn't apply to flex containers, but added per request
+          verticalAlign: "bottom",
+        }}
       >
         <ItemMedia variant="icon">
           <Avatar className="size-16">
             <AvatarImage 
-              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=128&h=128&fit=crop"
+              src="/roy-quilor.jpg"
               alt="404roy avatar"
             />
             <AvatarFallback>404</AvatarFallback>

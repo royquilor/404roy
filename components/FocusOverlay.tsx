@@ -272,7 +272,7 @@ export function FocusOverlay({
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="relative bg-background rounded-lg shadow-2xl pointer-events-auto"
+              className="relative bg-background rounded-lg shadow-2xl pointer-events-auto group"
               style={{
                 width: displayWidth,
                 height: displayHeight,
@@ -288,6 +288,22 @@ export function FocusOverlay({
                 draggable={false}
                 priority
               />
+              
+              {/* View button - only shown for UI items with URLs on hover */}
+              {item.url && (
+                <motion.a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-4 py-2 bg-background/90 hover:bg-background text-foreground rounded-full font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  aria-label={`View ${item.description} website`}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  view
+                </motion.a>
+              )}
               
               {/* Close button */}
               <motion.button

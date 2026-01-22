@@ -8,7 +8,7 @@
 /**
  * Group ID - identifies which group an item belongs to
  */
-export type GroupId = "ui" | "brand" | "interior" | "fonts";
+export type GroupId = "ui" | "random" | "office";
 
 /**
  * Group definition
@@ -43,6 +43,7 @@ export interface CanvasItem {
   isAnchor: boolean; // True for 1 item per group
   rotationRange: { min: number; max: number }; // Degrees
   initialZIndex: number;
+  url?: string; // Optional URL to view the full website/project
 }
 
 /**
