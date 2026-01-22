@@ -213,7 +213,7 @@ export function FocusOverlay({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0.1 : 0.2 }}
-            className="fixed inset-0 z-50 bg-black/60"
+            className="fixed inset-0 z-[101] bg-black/60" // Higher than hero card's z-[100]
             onClick={onDismiss}
             role="dialog"
             aria-modal="true"
@@ -262,7 +262,7 @@ export function FocusOverlay({
               stiffness: 300,
               duration: shouldReduceMotion ? 0.1 : undefined,
             }}
-            className="fixed z-50 pointer-events-none"
+            className="fixed z-[101] pointer-events-none" // Higher than hero card's z-[100]
             style={{
               // Position at viewport center using CSS
               // Motion's x/y will handle the transform offset for animation

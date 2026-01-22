@@ -144,7 +144,7 @@ export function CanvasItem({
       aria-pressed={isFocused}
       className={cn(
         "absolute cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        isFocused ? "z-50" : "z-10"
+        isFocused ? "z-[101]" : "z-10" // Higher than hero card's z-[100] when focused
       )}
       data-item-id={item.id}
       style={{
@@ -160,7 +160,7 @@ export function CanvasItem({
       }}
       whileHover={{
         scale: shouldReduceMotion ? 1 : 1.05,
-        zIndex: isFocused ? 50 : 40,
+        zIndex: isFocused ? 101 : 40, // Higher than hero card's z-[100] when focused
       }}
       whileTap={{
         scale: shouldReduceMotion ? 1 : 0.95,

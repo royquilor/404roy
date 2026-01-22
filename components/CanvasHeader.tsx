@@ -6,26 +6,26 @@
  * Identity and contact node for the 404roy canvas.
  * Displays at viewport center as a presence, not a component.
  * 
- * Layout: [ Avatar ]   404roy   [ Email Icon ]
+ * Layout: [ Avatar ]   404roy
  *         Designing inside the chaos
  * 
  * Features:
  * - Fixed position at viewport center
- * - Avatar links to X profile
- * - Email icon copies email to clipboard
- * - No background card, borders, or buttons
- * - Subtle hover feedback
+ * - Fixed width of 300px to prevent resizing
+ * - Avatar links to X profile (higher z-index)
+ * - Card hover: text and avatar swap positions using translateX, text changes to "Copy email"
+ * - Card click: copies email, text shows "Copied email" then reverts
  * - Keyboard accessible
  */
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 
 export function CanvasHeader() {
   const shouldReduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const email = "roy@quilor.com";
   const xProfileUrl = "https://x.com/RoyQuilor";
   
@@ -34,16 +34,23 @@ export function CanvasHeader() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      // Reset "Copied" tooltip after 1.5s
+      // Reset "Copied email" text after 1.5s
       setTimeout(() => setCopied(false), 1500);
     } catch (err) {
       console.error("Failed to copy email:", err);
     }
   };
   
+  // Determine text to display based on state
+  const getSubtext = () => {
+    if (copied) return "Copied email";
+    if (isHovered) return "Copy email";
+    return "Designing inside the chaos";
+  };
+  
   return (
     <div
-      className="fixed z-30 pointer-events-none"
+      className="fixed z-[100] pointer-events-none"
       style={{
         // Position at viewport center using CSS
         left: "50%",
@@ -52,17 +59,40 @@ export function CanvasHeader() {
       }}
       aria-label="404roy — Designing inside the chaos"
     >
-      <div className="pointer-events-auto flex items-center gap-4 bg-background/80 backdrop-blur-sm pl-1 pr-6 pt-1 pb-1 rounded-full">
-        {/* Avatar - links to X profile */}
+      <motion.button
+        onClick={handleCopyEmail}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="pointer-events-auto flex items-center gap-4 bg-background/80 backdrop-blur-sm pl-1 pr-1 pt-1 pb-1 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-[300px]"
+        aria-label={copied ? "Email copied" : "Copy email address"}
+        whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
+        transition={{ duration: 0.1 }}
+      >
+        {/* Avatar - links to X profile with higher z-index, on the left by default, moves right on hover */}
         <motion.a
           href={xProfileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center"
+          className="flex items-center justify-center relative z-10"
           aria-label="Open X profile"
+          onClick={(e) => e.stopPropagation()} // Prevent card click when clicking avatar
+          animate={shouldReduceMotion ? {} : { 
+            x: isHovered ? 228 : 0, // Move right by text width (212px) + gap (16px)
+            rotate: isHovered ? 360 : 0 
+          }}
+          transition={{ 
+            x: {
+              duration: 0.7,
+              ease: "easeInOut"
+            },
+            rotate: {
+              duration: 0.7,
+              delay: 0.1, // Slight delay to see the transition
+              ease: "easeInOut" 
+            }
+          }}
           whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
           whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-          transition={{ duration: 0.1 }}
         >
           <Avatar className="size-16 cursor-pointer">
             <AvatarImage 
@@ -73,67 +103,32 @@ export function CanvasHeader() {
           </Avatar>
         </motion.a>
         
-        {/* Name and value prop */}
-        <div className="flex flex-col items-start gap-0">
+        {/* Text container - on the right by default, moves left on hover */}
+        <motion.div 
+          className="flex flex-col items-start gap-0 flex-1"
+          animate={shouldReduceMotion ? {} : { 
+            x: isHovered ? -80 : 0, // Move left by avatar width (64px) + gap (16px)
+            paddingLeft: isHovered ? 24 : 0 // Add 24px left padding when hovered
+          }}
+          transition={{ 
+            duration: 0.7, 
+            ease: "easeInOut" 
+          }}
+        >
           <h1 className="text-sm font-light text-foreground font-display text-balance tracking-tighter">
             404roy
           </h1>
-          <p className="text-sm text-muted-foreground font-normal whitespace-nowrap">
-            Designing inside the chaos
-          </p>
-        </div>
-        
-        {/* Email icon - copies email to clipboard */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <motion.button
-              onClick={handleCopyEmail}
-              className="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-              aria-label={copied ? "Email copied" : "Copy email address"}
-              whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
-              whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
-              transition={{ duration: 0.1 }}
-            >
-              {copied ? (
-                // Checkmark/tick icon - shown when email is copied
-                <svg
-                  className="size-5 text-foreground"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              ) : (
-                // Email icon - default state
-                <svg
-                  className="size-5 text-foreground"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-              )}
-            </motion.button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={8}>
-            {copied ? "Copied" : "Copy email"}
-          </TooltipContent>
-        </Tooltip>
-      </div>
+          <motion.p 
+            className="text-sm text-muted-foreground font-normal whitespace-nowrap"
+            key={getSubtext()} // Force re-render on text change for smooth transition
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+          >
+            {getSubtext()}
+          </motion.p>
+        </motion.div>
+      </motion.button>
     </div>
   );
 }
