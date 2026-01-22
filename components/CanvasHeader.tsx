@@ -78,7 +78,7 @@ export function CanvasHeader() {
           <h1 className="text-sm font-light text-foreground font-display text-balance tracking-tighter">
             404roy
           </h1>
-          <p className="text-sm text-muted-foreground font-normal">
+          <p className="text-sm text-muted-foreground font-normal whitespace-nowrap">
             Designing inside the chaos
           </p>
         </div>
