@@ -1,29 +1,29 @@
-import DraggableCanvas from "@/components/draggable-canvas";
+import { Canvas } from "@/components/Canvas";
 import type { Metadata } from "next";
 
 /**
- * Home page metadata
+ * Home page metadata for 404roy
  * 
- * Defines the title and description for the home page.
- * This appears in browser tabs and search results.
+ * Defines the title and description for 404roy canvas.
+ * A draggable field of curated taste.
  */
 export const metadata: Metadata = {
-  title: "Explore",
-  description: "Explore an interactive draggable canvas gallery. Browse curated collections with smooth animations, keyboard navigation, and dark mode support. Drag to navigate or use trackpad gestures.",
-  keywords: ["gallery", "art gallery", "interactive gallery", "canvas", "draggable", "portfolio", "art collection"],
+  title: "404roy",
+  description: "A draggable field of curated taste. Free-form canvas with spatial groups for UI Design, Brand/Posters, Interior Design, and Fonts/Type. Discover meaning through movement.",
+  keywords: ["404roy", "canvas", "portfolio", "curated", "spatial", "draggable", "interactive", "design", "taste"],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Gallery - Explore Interactive Canvas",
-    description: "Explore an interactive draggable canvas gallery. Browse curated collections with smooth animations, keyboard navigation, and dark mode support.",
+    title: "404roy — A draggable field of curated taste",
+    description: "A draggable field of curated taste. Free-form canvas with spatial groups for UI Design, Brand/Posters, Interior Design, and Fonts/Type.",
     type: "website",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gallery - Explore Interactive Canvas",
-    description: "Explore an interactive draggable canvas gallery. Browse curated collections with smooth animations, keyboard navigation, and dark mode support.",
+    title: "404roy — A draggable field of curated taste",
+    description: "A draggable field of curated taste. Free-form canvas with spatial groups.",
   },
   robots: {
     index: true,
@@ -34,10 +34,10 @@ export const metadata: Metadata = {
 /**
  * HomePage - Home page component
  * 
- * Displays the interactive draggable gallery directly on the home page.
+ * Displays the 404roy structured chaos canvas.
  * 
- * @returns Home page with gallery
+ * @returns Home page with 404roy canvas
  */
 export default function HomePage() {
-  return <DraggableCanvas />;
+  return <Canvas />;
 }

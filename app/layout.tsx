@@ -23,11 +23,11 @@ const spaceGrotesk = Space_Grotesk({
  */
 export const metadata: Metadata = {
   title: {
-    default: "Gallery",
-    template: "%s | Gallery",
+    default: "404roy",
+    template: "%s | 404roy",
   },
-  description: "Explore an interactive draggable canvas gallery with smooth animations and tactile interactions. Browse curated collections with keyboard navigation and dark mode support.",
-  keywords: ["gallery", "art", "images", "interactive", "canvas", "draggable", "portfolio"],
+  description: "404roy — A draggable field of curated taste. Free-form canvas with spatial groups for UI Design, Brand/Posters, Interior Design, and Fonts/Type. Discover meaning through movement.",
+  keywords: ["404roy", "canvas", "portfolio", "curated", "spatial", "draggable", "interactive", "design", "taste"],
   authors: [{ name: "Gallery" }],
   creator: "Gallery",
   publisher: "Gallery",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "Gallery - Interactive Canvas Gallery",
-    description: "Explore an interactive draggable canvas gallery with smooth animations and tactile interactions.",
-    siteName: "Gallery",
+    title: "404roy — A draggable field of curated taste",
+    description: "404roy — A draggable field of curated taste. Free-form canvas with spatial groups.",
+    siteName: "404roy",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gallery - Interactive Canvas Gallery",
-    description: "Explore an interactive draggable canvas gallery with smooth animations and tactile interactions.",
+    title: "404roy — A draggable field of curated taste",
+    description: "404roy — A draggable field of curated taste. Free-form canvas with spatial groups.",
   },
   robots: {
     index: true,

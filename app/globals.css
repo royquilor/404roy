@@ -124,3 +124,25 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Z-index scale for consistent layering
+ * z-base: 0 (default)
+ * z-item: 1-100 (canvas items)
+ * z-item-drag: 1000 (items being dragged)
+ * z-item-focused: 2000 (focused items)
+ * z-overlay-backdrop: 1500 (focus overlay backdrop)
+ * z-overlay-content: 2000 (focus overlay content)
+ */
