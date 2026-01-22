@@ -31,6 +31,7 @@ import { useKeyboardNav } from "@/hooks/useKeyboardNav";
 import { CanvasItem } from "./CanvasItem";
 import { FocusOverlay } from "./FocusOverlay";
 import { VisuallyHidden } from "./VisuallyHidden";
+import { CanvasHeader } from "./CanvasHeader";
 import type { ItemPosition } from "@/types";
 
 export function Canvas() {
@@ -308,6 +309,9 @@ export function Canvas() {
           })}
         </div>
       </motion.div>
+      
+      {/* Centered header/intro */}
+      <CanvasHeader />
       
       {/* Focus overlay */}
       <FocusOverlay
