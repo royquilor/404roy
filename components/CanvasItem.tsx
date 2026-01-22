@@ -135,8 +135,6 @@ export function CanvasItem({
       dragMomentum={false}
       dragPropagation={false}
       dragElastic={0}
-      x={dragX}
-      y={dragY}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onClick={handleClick}

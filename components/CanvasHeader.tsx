@@ -1,103 +1,139 @@
 "use client";
 
 /**
- * CanvasHeader component
+ * CanvasHeader component - Center Card Hero
  * 
- * Centered header/intro item for the 404roy canvas.
- * Displays avatar, title, and description at the center of the viewport.
+ * Identity and contact node for the 404roy canvas.
+ * Displays at viewport center as a presence, not a component.
+ * 
+ * Layout: [ Avatar ]   404roy   [ Email Icon ]
+ *         Designing inside the chaos
  * 
  * Features:
  * - Fixed position at viewport center
- * - Uses Item and Avatar components from UI library
- * - Responsive centering
- * - Not draggable (static position)
+ * - Avatar links to X profile
+ * - Email icon copies email to clipboard
+ * - No background card, borders, or buttons
+ * - Subtle hover feedback
+ * - Keyboard accessible
  */
 
 import { useEffect, useState } from "react";
-import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription } from "@/components/ui/item";
+import { motion, useReducedMotion } from "motion/react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 
 export function CanvasHeader() {
-  const [viewportCenter, setViewportCenter] = useState({ x: 0, y: 0 });
+  const shouldReduceMotion = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+  const email = "roy@quilor.com";
+  const xProfileUrl = "https://x.com/RoyQuilor";
   
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    
-    const updateCenter = () => {
-      // Calculate viewport center accounting for safe areas
-      // Per agents.md: MUST respect safe areas
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      
-      setViewportCenter({
-        x: width / 2,
-        y: height / 2,
-      });
-    };
-    
-    updateCenter();
-    window.addEventListener("resize", updateCenter);
-    return () => window.removeEventListener("resize", updateCenter);
-  }, []);
+  // Handle email copy
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      // Reset "Copied" tooltip after 1.5s
+      setTimeout(() => setCopied(false), 1500);
+    } catch (err) {
+      console.error("Failed to copy email:", err);
+    }
+  };
   
   return (
     <div
       className="fixed z-30 pointer-events-none"
       style={{
         // Position at viewport center using CSS
-        // Use transform to center the element itself
         left: "50%",
         top: "50%",
         transform: "translate(-50%, -50%)",
       }}
-      aria-label="404roy — curating and training taste"
+      aria-label="404roy — Designing inside the chaos"
     >
-      <Item
-        variant="default"
-        size="default"
-        className={cn(
-          "pointer-events-auto",
-          "bg-background/80 backdrop-blur-sm",
-          // Changed max-w-md to w-fit (279px → fit-content)
-          "w-fit",
-          // Changed items-start to items-center for vertical center alignment
-          "items-center",
-          // Changed gap-8 to gap-3 (32px → 12px)
-          "gap-3",
-          // Changed p-1 to p-1 pr-6 (padding-right: 4px → 24px)
-          "p-1 pr-6",
-          // Added justify-center (justify-content: normal → center)
-          "justify-center"
-        )}
-        style={{
-          // Added vertical-align: bottom (baseline → bottom)
-          // Note: vertical-align doesn't apply to flex containers, but added per request
-          verticalAlign: "bottom",
-        }}
-      >
-        <ItemMedia variant="icon">
-          <Avatar className="size-16">
+      <div className="pointer-events-auto flex items-center gap-4 bg-background/80 backdrop-blur-sm pl-1 pr-6 pt-1 pb-1 rounded-full">
+        {/* Avatar - links to X profile */}
+        <motion.a
+          href={xProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center"
+          aria-label="Open X profile"
+          whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
+          whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+          transition={{ duration: 0.1 }}
+        >
+          <Avatar className="size-16 cursor-pointer">
             <AvatarImage 
               src="/roy-quilor.jpg"
               alt="404roy avatar"
             />
             <AvatarFallback>404</AvatarFallback>
           </Avatar>
-        </ItemMedia>
+        </motion.a>
         
-        <ItemContent className="items-start gap-0">
-          <ItemTitle>
-            <h1 className="text-sm font-light text-foreground font-display text-balance tracking-tighter">
-              404roy
-            </h1>
-          </ItemTitle>
-          
-          <ItemDescription className="text-sm">
-            curating and training taste
-          </ItemDescription>
-        </ItemContent>
-      </Item>
+        {/* Name and value prop */}
+        <div className="flex flex-col items-start gap-0">
+          <h1 className="text-sm font-light text-foreground font-display text-balance tracking-tighter">
+            404roy
+          </h1>
+          <p className="text-sm text-muted-foreground font-normal">
+            Designing inside the chaos
+          </p>
+        </div>
+        
+        {/* Email icon - copies email to clipboard */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <motion.button
+              onClick={handleCopyEmail}
+              className="flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+              aria-label={copied ? "Email copied" : "Copy email address"}
+              whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+              whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
+              transition={{ duration: 0.1 }}
+            >
+              {copied ? (
+                // Checkmark/tick icon - shown when email is copied
+                <svg
+                  className="size-5 text-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              ) : (
+                // Email icon - default state
+                <svg
+                  className="size-5 text-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              )}
+            </motion.button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={8}>
+            {copied ? "Copied" : "Copy email"}
+          </TooltipContent>
+        </Tooltip>
+      </div>
     </div>
   );
 }
